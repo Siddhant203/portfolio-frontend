@@ -6,7 +6,7 @@ export default function Navbar() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
 
   return (
-    <nav className="custom-navbar">
+    <nav className={`custom-navbar ${isMenuOpen ? "is-open" : ""}`}>
       {/* Logo */}
       <a href="/" className="navbar-brand-custom">
         <img className="brand-logo" src={profileImage} alt="Siddhant" />
@@ -41,7 +41,7 @@ export default function Navbar() {
             MORE
           </button>
 
-          <ul className="dropdown-menu dropdown-menu-dark nav-link-custom">
+          <ul className="dropdown-menu nav-dropdown-menu">
             <li>
               <a
                 className="dropdown-item "

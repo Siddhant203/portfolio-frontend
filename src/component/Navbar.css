@@ -70,6 +70,45 @@
   box-shadow: 0px 4px 15px rgba(118, 223, 94, 0.537);
 }
 
+.nav-pill .dropdown-toggle {
+  border: 0;
+  background: transparent;
+  color: #293737;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.nav-pill .dropdown-toggle:hover,
+.nav-pill .dropdown-toggle:focus {
+  color: #557b67;
+}
+
+.nav-pill .nav-dropdown-menu {
+  padding: 8px;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 14px;
+  background: rgba(245, 249, 245, 0.96);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  box-shadow: 0px 8px 24px rgba(101, 200, 79, 0.25);
+}
+
+.nav-pill .nav-dropdown-menu .dropdown-item {
+  padding: 9px 12px;
+  border-radius: 9px;
+  color: #293737;
+  transition:
+    background-color 0.25s ease,
+    color 0.25s ease;
+}
+
+.nav-pill .nav-dropdown-menu .dropdown-item:hover,
+.nav-pill .nav-dropdown-menu .dropdown-item:focus {
+  background: rgba(118, 223, 94, 0.16);
+  color: #557b67;
+}
+
 /* Navigation links */
 .nav-link-custom,
 .nav-cta {
@@ -115,7 +154,7 @@
 
 
 /* Responsive design */
-@media (max-width: 650px) {
+@media (max-width: 837px) {
 
   .custom-navbar {
     width: calc(100% - 90px);
@@ -132,6 +171,8 @@
     
     max-height: none;
     overflow: visible;
+
+    border-radius: 35px;
   }
 
   .navbar-brand-custom {

@@ -518,7 +518,6 @@ body::before {
 
   .contact-info,
   .contact-form {
-    height: 100%;
     padding: 20px;
 
     border-radius: 18px;
@@ -640,7 +639,7 @@ body::before {
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 837px) {
   .projects-section h2 {
     font-size: 2rem;
   }

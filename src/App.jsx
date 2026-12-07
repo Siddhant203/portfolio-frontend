@@ -9,14 +9,17 @@ import carRentalImg from "./assets/car-rental.png";
 import idCardImg from "./assets/Id_Card.png";
 import portfolioImg from "./assets/portfolio.png";
 import myResume from "./assets/resume.pdf";
-import { useState, useEffecct } from "react";
+import { useState, useEffect } from "react";
 const API_BASE_URL = import.meta.env.VITE_API_BASE_URL;
 
 function App() {
 
-  useEffecct(() =>{
-    fetch(`${API_BASE_URL}/api/projects`).catch(()=>{});
-  });
+  useEffect(() => {
+    fetch(`${API_BASE_URL}/api/projects`)
+      .then((res) => res.json())
+      .then((data) => console.log(data))
+      .catch((err) => console.error(err));
+  }, []);
 
   const [status, setStatus] = useState({
     type: "",
@@ -160,7 +163,7 @@ function App() {
         <div className="row g-4">
           <section
             id="about"
-            className="about-section col-12 col-md-6 col-lg-6"
+            className="about-section col-12 col-lg-6"
           >
             <div className="container">
               <div className="row align-items-center g-5">
@@ -191,7 +194,7 @@ function App() {
           </section>
 
           {/* Skills Section */}
-          <section id="skills" className="skills-section col-12 col-md-6">
+          <section id="skills" className="skills-section col-12 col-lg-6">
             <div className="skill-heading">
               <h2 className="section-label">___My Skills</h2>
               <h2>Technologies I Work With</h2>
@@ -303,79 +306,83 @@ function App() {
 
       {/* Education Section */}
       <section
-          id="education"
-          className="education-section container-fluid py-5"
-        >
-          <div className="container-fluid mb-4 text-start">
-            <h2 className="section-label">___My Journey</h2>
-            <h2>Experience & Education</h2>
-          </div>
-          <div className="row g-4">
-            {/* Left Column: Experience / Internships */}
-            <div className="col-12 col-lg-6">
-              <h3 className="journey-column-title">
-                <i className="bi bi-briefcase me-2"></i>Internship Experience
-              </h3>
-              
-              <div className="d-flex flex-column gap-4 mt-3">
-                {/* Internship 1 */}
-                <div className="education-card">
-                  <span className="education-year">Internship</span>
-                  <h3>Web Development Intern</h3>
-                  <h4>LifeTech Software Solution</h4>
-                  <p className="journey-desc">
-                    Trained in full-stack web development using HTML, CSS, JavaScript, PHP, and MySQL with XAMPP/Apache server. Developed the Road Squad car rental portal.
-                  </p>
-                  <div className="project-tech">
-                    <span>PHP</span>
-                    <span>MySQL</span>
-                    <span>JavaScript</span>
-                    <span>XAMPP</span>
-                  </div>
-                </div>
-                {/* Internship 2 */}
-                <div className="education-card">
-                  <span className="education-year">Virtual Internship</span>
-                  <h3>Web Development Intern</h3>
-                  <h4>Acmegrade</h4>
-                  <p className="journey-desc">
-                    Gained in-depth knowledge of frontend and backend web fundamentals, modern workflows, and e-commerce web application architecture.
-                  </p>
-                  <div className="project-tech">
-                    <span>HTML5</span>
-                    <span>CSS3</span>
-                    <span>JavaScript</span>
-                    <span>E-Commerce</span>
-                  </div>
-                </div>
-              </div>
-            </div>
-            {/* Right Column: Education */}
-            <div className="col-12 col-lg-6">
-              <h3 className="journey-column-title">
-                <i className="bi bi-mortarboard me-2"></i>Academic Education
-              </h3>
-              <div className="d-flex flex-column gap-4 mt-3">
-                {/* MCA */}
-                <div className="education-card">
-                  <span className="education-year">Currently Pursuing</span>
-                  <h3>Master of Computer Applications (MCA)</h3>
-                  <h4>Chandigarh University</h4>
-                  <span>Online Programme</span>
-                </div>
-                {/* B.Sc CA */}
-                <div className="education-card">
-                  <span className="education-year">Completed</span>
-                  <h3>Bachelor of Science in Computer Applications</h3>
-                  <h4>Dr. Shyama Prasad Mukherjee University</h4>
-                  <span>Ranchi, Jharkhand</span>
-                </div>
-              </div>
-            </div>
-          </div>
-        </section>
+        id="education"
+        className="education-section container-fluid py-5"
+      >
+        <div className="container-fluid mb-4 text-start">
+          <h2 className="section-label">___My Journey</h2>
+          <h2>Experience & Education</h2>
+        </div>
+        <div className="row g-4">
+          {/* Left Column: Experience / Internships */}
+          <div className="col-12 col-lg-6">
+            <h3 className="journey-column-title">
+              <i className="bi bi-briefcase me-2"></i>Internship Experience
+            </h3>
 
-{/* project section */}
+            <div className="d-flex flex-column gap-4 mt-3">
+              {/* Internship 1 */}
+              <div className="education-card">
+                <span className="education-year">Internship</span>
+                <h3>Web Development Intern</h3>
+                <h4>LifeTech Software Solution</h4>
+                <p className="journey-desc">
+                  Trained in full-stack web development using HTML, CSS,
+                  JavaScript, PHP, and MySQL with XAMPP/Apache server. Developed
+                  the Road Squad car rental portal.
+                </p>
+                <div className="project-tech">
+                  <span>PHP</span>
+                  <span>MySQL</span>
+                  <span>JavaScript</span>
+                  <span>XAMPP</span>
+                </div>
+              </div>
+              {/* Internship 2 */}
+              <div className="education-card">
+                <span className="education-year">Virtual Internship</span>
+                <h3>Web Development Intern</h3>
+                <h4>Acmegrade</h4>
+                <p className="journey-desc">
+                  Gained in-depth knowledge of frontend and backend web
+                  fundamentals, modern workflows, and e-commerce web application
+                  architecture.
+                </p>
+                <div className="project-tech">
+                  <span>HTML5</span>
+                  <span>CSS3</span>
+                  <span>JavaScript</span>
+                  <span>E-Commerce</span>
+                </div>
+              </div>
+            </div>
+          </div>
+          {/* Right Column: Education */}
+          <div className="col-12 col-lg-6">
+            <h3 className="journey-column-title">
+              <i className="bi bi-mortarboard me-2"></i>Academic Education
+            </h3>
+            <div className="d-flex flex-column gap-4 mt-3">
+              {/* MCA */}
+              <div className="education-card">
+                <span className="education-year">Currently Pursuing</span>
+                <h3>Master of Computer Applications (MCA)</h3>
+                <h4>Chandigarh University</h4>
+                <span>Online Programme</span>
+              </div>
+              {/* B.Sc CA */}
+              <div className="education-card">
+                <span className="education-year">Completed</span>
+                <h3>Bachelor of Science in Computer Applications</h3>
+                <h4>Dr. Shyama Prasad Mukherjee University</h4>
+                <span>Ranchi, Jharkhand</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* project section */}
       <section id="projects" className="projects container-fluid py-5">
         <div className="text-start mb-3">
           <h2 className="section-label"> ___My Projects</h2>
@@ -468,75 +475,75 @@ function App() {
 
       {/* Service section */}
       <section id="services" className="services-section container-fluid py-5">
-          <div className="texr-start">
-            <h2 className="section-label">___My Services</h2>
-            <h2>What I Can Do For You</h2>
-            <p className="services-subtitle">
-              Offering full-stack web solutions tailored to modern business and
-              user needs.
-            </p>
-          </div>
+        <div className="texr-start">
+          <h2 className="section-label">___My Services</h2>
+          <h2>What I Can Do For You</h2>
+          <p className="services-subtitle">
+            Offering full-stack web solutions tailored to modern business and
+            user needs.
+          </p>
+        </div>
 
-          <div className="row g-4">
-            {/* section 1 */}
-            <div className="col-12 col-md-6 col-lg-4">
-              <div className="service-card">
-                <div className="service-icon">
-                  <i className="bi bi-code-slash"></i>
-                </div>
-                <h3>Full Stack Development</h3>
-                <p>
-                  End-to-end web application development using Java, Spring
-                  Boot, React, and MySQL. Secure, scalable, and maintainable
-                  architectures.
-                </p>
-                <div className="service-tags">
-                  <span>React</span>
-                  <span>Spring Boot</span>
-                  <span>APIs</span>
-                  <span>MySQL</span>
-                </div>
+        <div className="row g-4">
+          {/* section 1 */}
+          <div className="col-12 col-md-6 col-lg-4">
+            <div className="service-card">
+              <div className="service-icon">
+                <i className="bi bi-code-slash"></i>
               </div>
-            </div>
-            {/* section 2 */}
-            <div className="col-12 col-md-6 col-lg-4">
-              <div className="service-card">
-                <div className="service-icon">
-                  <i className="bi bi-code-slash"></i>
-                </div>
-                <h3>Responsive Web Design</h3>
-                <p>
-                  Crafting modern, pixel-perfect, and mobile-friendly user
-                  interfaces that look great and load fast across all devices
-                  and screen sizes.
-                </p>
-                <div className="service-tags">
-                  <span>HTML5 / CSS3</span>
-                  <span>Bootstrap</span>
-                  <span>Mobile-First</span>
-                  <span>UI/UX</span>
-                </div>
-              </div>
-            </div>
-
-            {/* section 3 */}
-            <div className="col-12 col-md-6 col-lg-4">
-              <div className="service-card">
-                <div className="service-icon">
-                  <i className="bi bi-code-slash"></i>
-                </div>
-                <h3>Bug Fixing</h3>
-                <p>
-                  Troubleshooting issues, refactoring existing code, and
-                  optimizing database queries for high performance.
-                </p>
-                <div className="service-tags">
-                  <span>Debugging</span>
-                  <span>Query Optimization</span>
-                </div>
+              <h3>Full Stack Development</h3>
+              <p>
+                End-to-end web application development using Java, Spring Boot,
+                React, and MySQL. Secure, scalable, and maintainable
+                architectures.
+              </p>
+              <div className="service-tags">
+                <span>React</span>
+                <span>Spring Boot</span>
+                <span>APIs</span>
+                <span>MySQL</span>
               </div>
             </div>
           </div>
+          {/* section 2 */}
+          <div className="col-12 col-md-6 col-lg-4">
+            <div className="service-card">
+              <div className="service-icon">
+                <i className="bi bi-code-slash"></i>
+              </div>
+              <h3>Responsive Web Design</h3>
+              <p>
+                Crafting modern, pixel-perfect, and mobile-friendly user
+                interfaces that look great and load fast across all devices and
+                screen sizes.
+              </p>
+              <div className="service-tags">
+                <span>HTML5 / CSS3</span>
+                <span>Bootstrap</span>
+                <span>Mobile-First</span>
+                <span>UI/UX</span>
+              </div>
+            </div>
+          </div>
+
+          {/* section 3 */}
+          <div className="col-12 col-md-6 col-lg-4">
+            <div className="service-card">
+              <div className="service-icon">
+                <i className="bi bi-code-slash"></i>
+              </div>
+              <h3>Bug Fixing</h3>
+              <p>
+                Troubleshooting issues, refactoring existing code, and
+                optimizing database queries for high performance.
+              </p>
+              <div className="service-tags">
+                <span>Debugging</span>
+                <span>Query Optimization</span>
+              </div>
+            </div>
+          </div>
+        </div>
       </section>
 
       {/* contact section */}
@@ -560,13 +567,15 @@ function App() {
                 and collaborations.
               </p>
             </div>
-            <div className="contact-item">
-              <i className="bi bi-envelope"></i>
-              <span> siddhant.mk2004@gmail.com</span>
-            </div>
-            <div className="contact-item">
-              <i className="bi bi-geo-alt"></i>
-              <span> India</span>
+            <div>
+              <div className="contact-item">
+                <i className="bi bi-envelope"></i>
+                <span> siddhant.mk2004@gmail.com</span>
+              </div>
+              <div className="contact-item">
+                <i className="bi bi-geo-alt"></i>
+                <span> India</span>
+              </div>
             </div>
           </div>
 
